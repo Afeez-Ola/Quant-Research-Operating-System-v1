@@ -1,0 +1,10 @@
+services:
+  qros-dashboard:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    environment:
+      QROS_DATABASE_URL: sqlite:///data/qros.db

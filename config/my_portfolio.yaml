@@ -1,0 +1,133 @@
+# QROS portfolio preset extracted from the user-provided screenshots.
+#
+# Notes:
+# - `value_pln` is the visible position value in the screenshots, not a broker export.
+# - `quantity` is included only where visible.
+# - Some broker tickers require Yahoo Finance suffixes for API data:
+#   - Sivers Semiconductors: broker `2DG`, Yahoo `2DG.F`
+#   - Leverage Shares 3x Long HIMS: broker `HIM3`, Yahoo `HIM3.MI`
+# - "Copy of (Almost) Daily Dividen..." was partially cut off, so it is not included.
+
+currency: PLN
+source: screenshot
+allocation_snapshot:
+  source: allocation screenshot
+  note: Visible allocation tiles sum to 45.71%; hidden positions are not inferred.
+  weights_pct:
+    INTC: 8.89
+    VST: 1.07
+    AVGO: 2.95
+    ALAB: 3.76
+    TCEHY: 2.35
+    CRM: 0.77
+    SHOP: 0.84
+    AMD: 3.18
+    KXIAY: 2.73
+    HIM3: 2.55
+    MU: 4.76
+    2DG: 0.42
+    NEN: 2.64
+    HLIT: 3.50
+    HIVE: 3.00
+    FIG: 2.30
+positions:
+  - name: Intel
+    broker_ticker: INTC
+    yahoo_ticker: INTC
+    quantity: 0.19828361
+    value_pln: 97.01
+  - name: Broadcom
+    broker_ticker: AVGO
+    yahoo_ticker: AVGO
+    quantity: 0.04188391
+    value_pln: 62.79
+  - name: Vistra
+    broker_ticker: VST
+    yahoo_ticker: VST
+    quantity: 0.09802455
+    value_pln: 58.47
+  - name: Astera Labs Spend & Invest
+    broker_ticker: ALAB
+    yahoo_ticker: ALAB
+    quantity: 1
+    value_pln: 53.14
+  - name: Tencent
+    broker_ticker: TCEHY
+    yahoo_ticker: TCEHY
+    quantity: 0.23122908
+    value_pln: 47.78
+  - name: Salesforce
+    broker_ticker: CRM
+    yahoo_ticker: CRM
+    quantity: 0.06713537
+    value_pln: 38.89
+  - name: Micron Technology
+    broker_ticker: MU
+    yahoo_ticker: MU
+    quantity: 0.00847635
+    value_pln: 34.36
+  - name: Sivers Semiconductors
+    broker_ticker: 2DG
+    yahoo_ticker: 2DG.F
+    quantity: 0.7792339
+    value_pln: 29.69
+  - name: Shopify
+    broker_ticker: SHOP
+    yahoo_ticker: SHOP
+    quantity: 0.06575078
+    value_pln: 26.57
+  - name: Advanced Micro Devices
+    broker_ticker: AMD
+    yahoo_ticker: AMD
+    quantity: 0.01281226
+    value_pln: 25.11
+  - name: Renesas Electronics
+    broker_ticker: NEN
+    yahoo_ticker: NEN
+    quantity: 0.16981609
+    value_pln: 17.99
+  - name: Harmonic
+    broker_ticker: HLIT
+    yahoo_ticker: HLIT
+    quantity: 0.21311674
+    value_pln: 12.15
+  - name: Kioxia Holdings
+    broker_ticker: KXIAY
+    yahoo_ticker: KXIAY
+    quantity: 0.03977919
+    value_pln: 8.56
+  - name: Kioxia Holdings Spend & Invest
+    broker_ticker: KXIAY
+    yahoo_ticker: KXIAY
+    quantity: 1
+    value_pln: 11.64
+  - name: Leverage Shares 3x Long Hims & Hers
+    broker_ticker: HIM3
+    yahoo_ticker: HIM3.MI
+    quantity: 0.03092084
+    value_pln: 10.83
+  - name: Hive Digital Technologies Ltd
+    broker_ticker: HIVE
+    yahoo_ticker: HIVE
+    quantity: 0.68485942
+    value_pln: 10.39
+  - name: Figma
+    broker_ticker: FIG
+    yahoo_ticker: FIG
+    quantity: 0.12153447
+    value_pln: 8.59
+  - name: Biogen Spend & Invest
+    broker_ticker: BIIB
+    yahoo_ticker: BIIB
+    quantity: 1
+    value_pln: 0.55
+  - name: CYPH Spend & Invest
+    broker_ticker: CYPH
+    yahoo_ticker: CYPH
+    quantity: 1
+    value_pln: 0.43
+  - name: Faraday Future Intelligent Electric
+    broker_ticker: FFAI
+    yahoo_ticker: FFAI
+    quantity: 0.2391685
+    value_pln: 0.27

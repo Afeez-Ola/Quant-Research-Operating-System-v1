@@ -1,0 +1,42 @@
+equities:
+  - SPY
+  - QQQ
+  - AAPL
+  - MSFT
+  - NVDA
+  - JPM
+  - XOM
+fx:
+  - EURUSD=X
+  - GBPUSD=X
+  - USDJPY=X
+commodities:
+  - GC=F
+  - CL=F
+crypto:
+  - BTC-USD
+  - ETH-USD
+europe:
+  - ^GDAXI
+  - ^FCHI
+  - ^STOXX50E
+my_portfolio:
+  - INTC
+  - AVGO
+  - VST
+  - ALAB
+  - TCEHY
+  - CRM
+  - MU
+  - 2DG.F
+  - SHOP
+  - AMD
+  - NEN
+  - HLIT
+  - KXIAY
+  - HIM3.MI
+  - HIVE
+  - FIG
+  - BIIB
+  - CYPH
+  - FFAI

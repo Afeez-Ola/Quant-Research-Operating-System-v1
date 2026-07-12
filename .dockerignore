@@ -1,0 +1,14 @@
+.git
+.venv
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+data/qros.db
+data/raw/*
+data/processed/*
+data/reports/*
+src/qros.egg-info
+build
+dist
+.DS_Store

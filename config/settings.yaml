@@ -1,0 +1,13 @@
+database:
+  url: sqlite:///data/qros.db
+market_data:
+  start_date: "2018-01-01"
+  interval: "1d"
+forecasting:
+  default_horizon: 30
+  context_length: 512
+  model: "timesfm"
+dashboard:
+  title: "Quant Research Operating System"
+sec:
+  user_agent: "QROS Research App afeezbolajiola@gmail.com"
