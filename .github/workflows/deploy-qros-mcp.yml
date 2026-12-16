@@ -26,7 +26,10 @@ jobs:
         run: |
           docker build --platform linux/amd64 -f Dockerfile.mcp -t qros-mcp:test .
           docker run --rm -d --name qros-mcp-test -p 127.0.0.1:8080:8080 qros-mcp:test
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/healthz
+          if ! curl --retry 12 --retry-all-errors --retry-delay 1 --max-time 3 -fsS http://127.0.0.1:8080/healthz; then
+            docker logs qros-mcp-test
+            exit 1
+          fi
           curl -fsS http://127.0.0.1:8080/ | grep -q 'Monid is disabled'
       - name: Deploy separate Cloudflare Worker and Container
         env:
