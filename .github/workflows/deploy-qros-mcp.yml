@@ -1,0 +1,51 @@
+name: Deploy QROS MCP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qros-mcp-cloudflare]
+
+permissions:
+  contents: read
+
+concurrency: qros-mcp-cloudflare
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/qros-mcp-cloudflare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix "$RUNNER_TEMP/qros-mcp" wrangler@4.110.0
+      - run: npm install --prefix cloudflare --no-save --ignore-scripts @cloudflare/containers@0.3.7
+      - name: Build and verify the offline image
+        run: |
+          docker build --platform linux/amd64 -f Dockerfile.mcp -t qros-mcp:test .
+          docker run --rm -d --name qros-mcp-test -p 127.0.0.1:8080:8080 qros-mcp:test
+          if ! curl --retry 12 --retry-all-errors --retry-delay 1 --max-time 3 -fsS http://127.0.0.1:8080/healthz; then
+            docker logs qros-mcp-test
+            exit 1
+          fi
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'Monid is disabled'
+      - name: Deploy separate Cloudflare Worker and Container
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_MCP_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ea7701d72bb565f9eadde78d35a5f75a
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Set the CLOUDFLARE_MCP_API_TOKEN Actions secret to enable deployment."
+            exit 1
+          fi
+          set -o pipefail
+          "$RUNNER_TEMP/qros-mcp/node_modules/.bin/wrangler" deploy --config wrangler.mcp.jsonc | tee "$RUNNER_TEMP/qros-mcp-deploy.log"
+          url="$(grep -Eo 'https://qros-financial-intelligence-mcp\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/qros-mcp-deploy.log" | head -n 1)"
+          curl --retry 12 --retry-all-errors --retry-delay 5 --max-time 25 -fsS "$url/healthz"
+          curl --max-time 25 -fsS "$url/mcp" \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"historical_var","arguments":{"returns":[-0.05,0.02],"value":1000}}}' \
+            | jq -e '.result.structuredContent.var == 50'
+          printf 'Browser: %s/\nMCP: %s/mcp\n' "$url" "$url" >> "$GITHUB_STEP_SUMMARY"
