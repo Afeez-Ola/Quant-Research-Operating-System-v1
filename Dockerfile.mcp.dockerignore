@@ -1,0 +1,9 @@
+**
+!src/
+!src/qros/
+!src/qros/__init__.py
+!src/qros/risk/
+!src/qros/risk/__init__.py
+!src/qros/risk/metrics.py
+!src/qros/mcp_server/
+!src/qros/mcp_server/*.py

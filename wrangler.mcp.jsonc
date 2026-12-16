@@ -1,0 +1,17 @@
+{
+  "name": "qros-financial-intelligence-mcp",
+  "main": "cloudflare/src/mcp.ts",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "preview_urls": false,
+  "containers": [{
+    "class_name": "QrosMcpContainer",
+    "image": "./Dockerfile.mcp",
+    "instance_type": "lite",
+    "max_instances": 1
+  }],
+  "durable_objects": {
+    "bindings": [{"name": "QROS_MCP_CONTAINER", "class_name": "QrosMcpContainer"}]
+  },
+  "migrations": [{"tag": "mcp-v1", "new_sqlite_classes": ["QrosMcpContainer"]}]
+}
